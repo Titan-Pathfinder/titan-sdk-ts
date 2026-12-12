@@ -123,7 +123,7 @@ export interface TransactionParams {
 	// Defaults to V2 if not specified.
 	titanSwapVersion?: SwapVersion;
 	// Which Solana transaction wire format to use when sizing routes.
-	// Defaults to V0 if not specified. V1 requires titanSwapVersion V3.
+	// Defaults to V0 if not specified. V1 requires titanSwapVersion V3 or V4.
 	transactionFormat?: TransactionFormat;
 	// The address that will receive any positive slippage fees.
 	positiveSlippageFeeReceiver?: Pubkey;
@@ -338,11 +338,15 @@ export type ProviderKind = "DexAggregator" | "RFQ";
  * Currently defaults to V2. V2 will be deprecated in a future release, at
  * which point the default will switch to V3.
  *
- * Values are encoded as their numeric value: `2` for V2, `3` for V3.
+ * `V4` asks for the `swap_route_v4` instruction. A server that cannot build a
+ * V4 route for a request may answer with a V3 route instead.
+ *
+ * Values are encoded as their numeric value: `2` for V2, `3` for V3, `4` for V4.
  */
 export enum SwapVersion {
 	V2 = 2,
 	V3 = 3,
+	V4 = 4,
 }
 
 /**
